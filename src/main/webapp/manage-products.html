@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suxnix - Admin Dashboard</title>
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/animate.min.css">
+    <link rel="stylesheet" href="assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="assets/css/flaticon.css">
+    <link rel="stylesheet" href="assets/css/jquery-ui.css">
+    <link rel="stylesheet" href="assets/css/odometer.css">
+    <link rel="stylesheet" href="assets/css/slick.css">
+    <link rel="stylesheet" href="assets/css/default.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #ff5e14;
+            --dark-bg: #000000;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Responsive Logic */
+        .sidebar {
+            height: 100vh;
+            background: var(--dark-bg);
+            color: white;
+            position: fixed;
+            width: 250px;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .sidebar .nav-link {
+            color: #ccc;
+            padding: 15px 20px;
+            transition: 0.3s;
+        }
+
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            color: white;
+            background: var(--primary-color);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        /* Responsive Mobile Adjustments */
+        @media (max-width: 992px) {
+            .sidebar {
+                margin-left: -250px; /* Hide sidebar on mobile by default */
+            }
+
+            .sidebar.active {
+                margin-left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            height: 100%;
+        }
+
+        .table-wrap {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+
+        .logo-span {
+            color: white;
+        }
+
+        /* Make the toolbar look like a modern app ribbon */
+        .note-editor.note-frame {
+            border: 1px solid #444 !important;
+            background-color: #ffffff; /* Editor area stays white for Word feel */
+        }
+
+        .note-toolbar {
+            background-color: #f8f9fa !important; /* Light gray ribbon */
+            border-bottom: 1px solid #ddd !important;
+        }
+
+        .note-editable {
+            color: #000 !important; /* Text inside must be black */
+            background-color: #fff !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="d-lg-none bg-dark p-3 d-flex justify-content-between align-items-center text-white">
+    <h4 class="mb-0 fw-bold">SUX<span class="logo-span">NIX</span></h4>
+    <button class="btn btn-outline-light border-0" onclick="toggleSidebar()">
+        <i class="bi bi-list fs-3"></i>
+    </button>
+</div>
+
+<div class="d-flex">
+    <div class="sidebar" id="sidebar">
+        <div class="p-4 text-center d-none d-lg-block">
+            <h3 class="fw-bold">SUX<span class="logo-span">NIX</span></h3>
+            <p class="small text-muted">Admin Panel</p>
+        </div>
+        <nav class="nav flex-column mt-3">
+            <a class="nav-link active" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+            <a class="nav-link" href="manage-products.html"><i class="bi bi-box-seam me-2"></i> Manage Products</a>
+            <a class="nav-link" href="orders.html"><i class="bi bi-cart-check me-2"></i> Orders</a>
+            <a class="nav-link" href="customers.html"><i class="bi bi-people me-2"></i> Customers</a>
+            <a class="nav-link" href="manage-stocks.html"><i class="bi bi-shop-window me-2"></i> Manage Stocks</a>
+            <a class="nav-link mt-5 text-danger" href="admin-login.html"><i class="bi bi-box-arrow-left me-2"></i> Logout</a>
+        </nav>
+    </div>
+    <main class="main-content w-100">
+
+        <div class="row">
+            <div class="col-12">
+                <h2 class="fw-bold mb-4">Product Inventory Control</h2>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="section-title">Brand Management</h5>
+                        <form id="brandForm">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="brandName"
+                                       placeholder="Brand Name (e.g. MuscleTech)"
+                                       required>
+                                <button class="btn btn-primary" type="button" onclick="saveBrand();">Save Brand</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="section-title">Category Management</h5>
+                        <form id="categoryForm">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="categoryName"
+                                       placeholder="Category Name"
+                                       required>
+                                <button class="btn btn-primary" type="button" onclick="addCategory();">Add Category</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mt-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="section-title text-info" style="border-color: #0dcaf0;">Storage Units</h5>
+                        <form>
+                            <label class="small text-muted">Value (e.g., 5kg, 2L, 60 Capsules)</label>
+                            <div class="input-group">
+                                <input type="text" id="storageName" class="form-control" placeholder="Enter Value">
+                                <button class="btn btn-outline-info" onclick="saveStorage();" type="button">Save
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 mt-4">
+                <div class="card bg-dark text-white shadow-lg">
+                    <div class="card-body p-4">
+                        <h5 class="mb-4 text-white"><i class="bi bi-plus-circle me-2"></i>Register New Product</h5>
+                        <form class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Product Title</label>
+                                <input type="text" id="productTitle"
+                                       class="form-control bg-secondary text-white border-0">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Brand</label>
+                                <select id="brandSelect1" class="form-select bg-secondary text-white border-0">
+                                    <option value="0">Select</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Category</label>
+                                <select id="categorySelect" class="form-select bg-secondary text-white border-0">
+                                    <option value="0">Select</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Product Image 01</label>
+                                <input type="file" id="productImage01"
+                                       class="form-control bg-secondary text-white border-0">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Product Image 02</label>
+                                <input type="file" id="productImage02"
+                                       class="form-control bg-secondary text-white border-0">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Product Image 03</label>
+                                <input type="file" id="productImage03"
+                                       class="form-control bg-secondary text-white border-0">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Product Image 04</label>
+                                <input type="file" id="productImage04"
+                                       class="form-control bg-secondary text-white border-0">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Storage Size</label>
+                                <select id="storageSelect" class="form-select bg-secondary text-white border-0">
+                                    <option value="0">Select</option>
+                                </select>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label">Short Description</label>
+                                <textarea id="summernote"
+                                          class="form-control bg-secondary text-white border-0"></textarea>
+                            </div>
+                            <div class="col-12 text-end">
+                                <button type="button" onclick="createProduct();"
+                                        class="btn btn-primary btn-lg px-5 mt-3">Create Product Record
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </main>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#summernote').summernote({
+                placeholder: 'Write your product description here...',
+                tabsize: 2,
+                height: 200,
+                toolbar: [
+                    // Font Section (Left side of your screenshot)
+                    ['fontname', ['fontname']],
+                    ['fontsize', ['fontsize']],
+                    ['style', ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'clear']],
+                    ['color', ['forecolor', 'backcolor']],
+
+                    // Paragraph Section (Right side of your screenshot)
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['height', ['height']],
+                    ['insert', ['link', 'picture', 'table', 'hr']],
+                    ['view', ['fullscreen', 'codeview', 'help']]
+                ]
+            });
+        });
+    </script>
+    <script src="assets/js/notiflix-aio-3.2.8.min.js"></script>
+    <script src="assets/js/save-brand.js"></script>
+    <script src="assets/js/add-category.js"></script>
+    <script src="assets/js/save-storage.js"></script>
+    <script src="assets/js/load-brand.js"></script>
+    <script src="assets/js/load-category.js"></script>
+    <script src="assets/js/load-storage.js"></script>
+    <script src="assets/js/create-product.js"></script>
+</body>
+</html>

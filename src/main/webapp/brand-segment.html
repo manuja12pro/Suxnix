@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suxnix - Admin Dashboard</title>
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/animate.min.css">
+    <link rel="stylesheet" href="assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="assets/css/flaticon.css">
+    <link rel="stylesheet" href="assets/css/jquery-ui.css">
+    <link rel="stylesheet" href="assets/css/odometer.css">
+    <link rel="stylesheet" href="assets/css/slick.css">
+    <link rel="stylesheet" href="assets/css/default.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.png">
+    <style>
+        :root {
+            --primary-color: #ff5e14;
+            --dark-bg: #000000;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Responsive Logic */
+        .sidebar {
+            height: 100vh;
+            background: var(--dark-bg);
+            color: white;
+            position: fixed;
+            width: 250px;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .sidebar .nav-link {
+            color: #ccc;
+            padding: 15px 20px;
+            transition: 0.3s;
+        }
+
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            color: white;
+            background: var(--primary-color);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        /* Responsive Mobile Adjustments */
+        @media (max-width: 992px) {
+            .sidebar {
+                margin-left: -250px; /* Hide sidebar on mobile by default */
+            }
+
+            .sidebar.active {
+                margin-left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            height: 100%;
+        }
+
+        .table-wrap {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+
+        .logo-span {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="d-lg-none bg-dark p-3 d-flex justify-content-between align-items-center text-white">
+    <h4 class="mb-0 fw-bold">SUX<span class="logo-span">NIX</span></h4>
+    <button class="btn btn-outline-light border-0" onclick="toggleSidebar()">
+        <i class="bi bi-list fs-3"></i>
+    </button>
+</div>
+
+<div class="d-flex">
+    <div class="sidebar" id="sidebar">
+        <div class="p-4 text-center d-none d-lg-block">
+            <h3 class="fw-bold">SUX<span class="logo-span">NIX</span></h3>
+            <p class="small text-muted">Admin Panel</p>
+        </div>
+        <nav class="nav flex-column mt-3">
+            <a class="nav-link active" href="#"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+            <a class="nav-link" href="manage-products.html"><i class="bi bi-box-seam me-2"></i> Manage Products</a>
+            <a class="nav-link" href="orders.html"><i class="bi bi-cart-check me-2"></i> Orders</a>
+            <a class="nav-link" href="customers.html"><i class="bi bi-people me-2"></i> Customers</a>
+            <a class="nav-link" href="#"><i class="bi bi-gear me-2"></i> Settings</a>
+            <a class="nav-link mt-5 text-danger" href="index.html"><i class="bi bi-box-arrow-left me-2"></i> Logout</a>
+        </nav>
+    </div>
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white border-bottom py-3">
+            <h5 class="mb-0 fw-bold text-primary"><i class="bi bi-patch-check me-2"></i>Add New Brand</h5>
+        </div>
+        <div class="card-body">
+            <form id="addBrandForm">
+                <div class="row align-items-end">
+                    <div class="col-md-8">
+                        <label class="form-label small fw-bold">Brand Name</label>
+                        <input type="text" class="form-control" placeholder="Enter brand name (e.g., Nike, Optimum Nutrition)" required>
+                    </div>
+                    <div class="col-md-4 mt-3 mt-md-0">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-plus-circle me-1"></i> Save Brand
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>
